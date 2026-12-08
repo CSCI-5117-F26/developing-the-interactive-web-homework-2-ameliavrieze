@@ -1,7 +1,5 @@
 <script lang="ts">
-let contents = $state()
-let duedate = $state()
-let category = $state()
+let {contents, duedate, category} = $props()
 let done = $state(false)
 </script>
 

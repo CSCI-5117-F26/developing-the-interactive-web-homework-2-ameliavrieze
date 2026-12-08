@@ -1,0 +1,36 @@
+<script lang="ts">
+	import ToDoItem from '../../lib/ToDoItem.svelte';
+    const {data} = $props()
+    const {todos} = data
+    let contents=$state()
+    let duedate=$state()
+    let category=$state()
+    async function add() {
+        const result = await fetch(`/todos}`, {
+            method: "PATCH",
+            headers: {"Content-Type": "application.json"},
+            body: JSON.stringify({new_item:{contents, duedate, category, id:crypto.randomUUID}})
+        })
+        
+    }
+
+</script>
+
+<h2>Add new</h2>
+<form>
+    <textarea bind:value={contents}></textarea>
+    <input bind:value={category} type=text>
+    <input bind:value={duedate} type="datetime">
+    <button onclick={add}>Add</button>
+</form>
+
+{#if todos.length == 0}
+    <div>Nothing to do yet.</div>
+{:else}
+<ul>
+    {#each todos as todo }
+    <li><a href="/todo/{todo._id['$oid']}"><ToDoItem contents=todo.contents duedate=todo.duedate category=todo.category/></a></li>        
+    {/each}
+</ul>
+
+{/if}
