@@ -1,10 +1,10 @@
 <script lang="ts">
-let {contents, duedate, category} = $props()
+let {contents, duedate, category, _id} = $props()
 let done = $state(false)
 </script>
 
-<!-- <input bind:value={done} type="checkbox"> -->
-<div>{contents}</div>
+<input bind:checked={done} type="checkbox">
+<a href="/todo/{_id['$oid']}"><div>{contents}</div></a>
 <div>Due: {duedate}</div>
 <div>Category: {category}</div>
 

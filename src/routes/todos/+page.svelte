@@ -32,11 +32,12 @@
 {#if todos.length == 0}
     <div>Nothing to do yet.</div>
 {:else}
+<h1>To Do</h1>
 <ul>
     {#each todos as todo (todo._id)}
-    <li><a href="/todo/{todo._id['$oid']}">
-        <ToDoItem contents={todo.contents} duedate={todo.duedate} category={todo.category}/>
-    </a></li>        
+    <li>
+        <ToDoItem contents={todo.contents} duedate={todo.duedate} category={todo.category} _id={todo._id}/>
+    </li>        
     {/each}
 </ul>
 
