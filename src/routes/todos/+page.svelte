@@ -9,7 +9,7 @@
         const result = await fetch(`/todos}`, {
             method: "PATCH",
             headers: {"Content-Type": "application.json"},
-            body: JSON.stringify({new_item:{contents, duedate, category, id:crypto.randomUUID}})
+            body: JSON.stringify({formData:{contents, duedate, category, id:crypto.randomUUID}})
         })
         
     }
@@ -17,10 +17,15 @@
 </script>
 
 <h2>Add new</h2>
-<form>
+<form method="POST" action="/add">
     <textarea bind:value={contents}></textarea>
+    <div>Category
     <input bind:value={category} type=text>
-    <input bind:value={duedate} type="datetime">
+    </div>
+    <div>
+    Due date
+    <input bind:value={duedate} type="date">
+    </div>
     <button onclick={add}>Add</button>
 </form>
 
