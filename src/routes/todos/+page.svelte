@@ -1,40 +1,42 @@
 <script lang="ts">
 	import ToDoItem from '../../lib/ToDoItem.svelte';
-    const {data} = $props()
+    let {data} = $props()
     const {todos} = data
     let contents=$state()
     let duedate=$state()
     let category=$state()
-    async function add() {
-        const result = await fetch(`/todos}`, {
-            method: "PATCH",
-            headers: {"Content-Type": "application.json"},
-            body: JSON.stringify({formData:{contents, duedate, category, id:crypto.randomUUID}})
-        })
+    // async function add() {
+    //     const result = await fetch(`/todos}`, {
+    //         method: "PATCH",
+    //         headers: {"Content-Type": "application.json"},
+    //         body: JSON.stringify({formData:{contents, duedate, category, id:crypto.randomUUID}})
+    //     })
         
-    }
+    // }
 
 </script>
 
 <h2>Add new</h2>
-<form method="POST" action="/add">
-    <textarea bind:value={contents}></textarea>
+<form method="POST" action="?/add">
+    <textarea bind:value={contents} name="contents"></textarea>
     <div>Category
-    <input bind:value={category} type=text>
+    <input bind:value={category} type=text name='category'>
     </div>
     <div>
     Due date
-    <input bind:value={duedate} type="date">
+    <input bind:value={duedate} type="date" name="duedate">
     </div>
-    <button onclick={add}>Add</button>
+    <button>Add</button>
 </form>
 
 {#if todos.length == 0}
     <div>Nothing to do yet.</div>
 {:else}
 <ul>
-    {#each todos as todo }
-    <li><a href="/todo/{todo._id['$oid']}"><ToDoItem contents=todo.contents duedate=todo.duedate category=todo.category/></a></li>        
+    {#each todos as todo (todo._id)}
+    <li><a href="/todo/{todo._id['$oid']}">
+        {todo.contents} {todo.duedate} {todo.category}
+    </a></li>        
     {/each}
 </ul>
 
