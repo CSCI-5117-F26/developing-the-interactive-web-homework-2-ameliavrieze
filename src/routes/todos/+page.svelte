@@ -35,7 +35,7 @@
 <ul>
     {#each todos as todo (todo._id)}
     <li><a href="/todo/{todo._id['$oid']}">
-        {todo.contents} {todo.duedate} {todo.category}
+        <ToDoItem contents={todo.contents} duedate={todo.duedate} category={todo.category}/>
     </a></li>        
     {/each}
 </ul>

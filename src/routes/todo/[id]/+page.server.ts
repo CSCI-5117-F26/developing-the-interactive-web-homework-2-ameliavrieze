@@ -4,9 +4,9 @@ import {db, EJSON} from '#lib/mongo.server.ts'
 
 export const load: PageServerLoad = async ({ params }) => {
     try {
-        const { todo_id } = params
+        const { todo_id } = params.id
         const bson_id = EJSON.deserialize({$oid:todo_id})
-        const todo = await db.collection("todos").findOne({_id:bson_id}) //all decks
+        const todo = await db.collection("todos").findOne({_id:bson_id})
         if (todo) {
             return {todo:EJSON.serialize(todo)}
         } else {
