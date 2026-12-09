@@ -8,10 +8,10 @@ import { ObjectId } from 'mongodb';
 export const load: PageServerLoad = async ({ locals }) => {
     
 	    const todos = await db.collection("todos")
-		.find({ userId: locals.user!.id })
+		.find({ userId: locals.user!.id, done:false })
 		.sort({ duedate: -1 })
 		.toArray();
-        console.dir(todos[0])
+        // console.dir(todos[0])
     return {todos:EJSON.serialize(todos)}
 };
 
@@ -34,11 +34,15 @@ export const actions = {
 
     check: async ({ request, locals }) => {
         const formData = await request.formData();
-        const id = Number(formData.get("id"));
-
-        await db.collection("todos").updateOne(
-            { userId: locals.user!.id, "todos.id": id },
-            { $set: { "todos.$.done": true } }
+        const id = formData.get("id");
+        console.log('Received form data:', Object.fromEntries(formData));
+        console.log(locals.user!.id)
+        console.log(id)
+        const result=await db.collection("todos").updateOne(
+            { _id: new ObjectId(id), userId: locals.user!.id},
+            { $set: { done: true } }
         );
+            console.log('Matched:', result.matchedCount, 'Modified:', result.modifiedCount);
+        return EJSON.serialize(result)
     },
 };

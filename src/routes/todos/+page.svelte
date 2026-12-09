@@ -34,11 +34,18 @@
 {:else}
 <h1>To Do</h1>
 <ul>
-    {#each todos as todo (todo._id)}
+    {#each todos as todo (todo._id.$oid)}
     <li>
+        <form method="POST" action="?/check">
+            <input type="hidden" name="id" value={todo._id.$oid} />
+            <input type="checkbox" name="checked" checked={todo.done} onchange={(e) => e.currentTarget.form.requestSubmit()}>
+        </form>
         <ToDoItem contents={todo.contents} duedate={todo.duedate} category={todo.category} _id={todo._id}/>
     </li>        
     {/each}
 </ul>
 
 {/if}
+<div>
+<a href="/done">Done</a>
+</div>
