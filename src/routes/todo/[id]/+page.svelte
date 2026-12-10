@@ -1,4 +1,6 @@
 <script lang="ts">
+	import LogOut from '#lib/LogOut.svelte';
+
     let {data} = $props()
     const {todo} = data    
     let editing = $state(false)
@@ -28,3 +30,7 @@
 </form>
 
 <a href="/todos">To do</a>
+
+<div>
+<LogOut/>
+</div>

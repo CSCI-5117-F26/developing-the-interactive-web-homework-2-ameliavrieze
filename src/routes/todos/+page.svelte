@@ -1,5 +1,6 @@
 <script lang="ts">
-	import ToDoItem from '../../lib/ToDoItem.svelte';
+	import LogOut from '#lib/LogOut.svelte';
+	import ToDoItem from '#lib/ToDoItem.svelte';
     let {data} = $props()
     const {todos} = data
     let contents=$state()
@@ -48,4 +49,8 @@
 {/if}
 <div>
 <a href="/done">Done</a>
+</div>
+
+<div>
+<LogOut/>
 </div>
