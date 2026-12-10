@@ -5,4 +5,9 @@
 </script>
 
 <div>{todo.contents} {todo.duedate} {todo.category}</div>
-<button>Mark Complete</button>
+
+<form method="POST" action="?/check">
+    <button disabled={todo.done}>Mark Complete</button>
+</form>
+
+<a href="/todos">To do</a>

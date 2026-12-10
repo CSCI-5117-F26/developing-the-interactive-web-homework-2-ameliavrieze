@@ -21,3 +21,14 @@ export const load: PageServerLoad = async ({ params, locals }) => {
         redirect(303, '/404');
     }
 };
+
+export const actions = {
+    check: async ({ request, params, locals }) => {
+        const result=await db.collection("todos").updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id},
+            { $set: { done: true } }
+        );
+            console.log('Matched:', result.matchedCount, 'Modified:', result.modifiedCount);
+        return EJSON.serialize(result)
+    },
+};
