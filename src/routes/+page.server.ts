@@ -3,13 +3,8 @@ import { APIError } from 'better-auth/api';
 import { auth } from '#lib/auth.server.js';
 import type { Actions } from './$types';
 
-// Only allow same-site relative paths
-function safeRedirect(target: string | null): string {
-	return target && target.startsWith('/') && !target.startsWith('//') ? target : '/';
-}
-
 export const actions: Actions = {
-	login: async ({ request, url }) => {
+	login: async ({ request }) => {
 		const form = await request.formData();
 		const email = String(form.get('email') ?? '').trim();
 		const password = String(form.get('password') ?? '');
