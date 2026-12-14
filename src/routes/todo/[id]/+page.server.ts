@@ -30,7 +30,6 @@ export const actions = {
         const result = await db.collection("todos").findOneAndUpdate({
 			_id: new ObjectId(params.id), userId: locals.user!.id,},
         {$set: { 'contents': contents, 'category': category }}, {returnDocument: 'after'});
-        console.log(result)
         return EJSON.serialize(result)
     },
     check: async ({ request, params, locals }) => {
