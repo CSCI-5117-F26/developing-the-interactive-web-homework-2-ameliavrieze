@@ -6,8 +6,9 @@ let done = $state(false)
 
 <a href="/todo/{_id['$oid']}"><div>{contents}</div></a>
 <div>Due: {duedate}</div>
-<div>Category: {category}</div>
-
+{#if category}
+<div>Category: <a href="/todos/{category}">{category}</a></div>
+{/if}
 
 <style>
 

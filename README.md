@@ -19,4 +19,3 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Any Extra Notes?
 
-Please come back to me later

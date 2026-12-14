@@ -6,14 +6,6 @@
     let contents=$state()
     let duedate=$state()
     let category=$state()
-    // async function add() {
-    //     const result = await fetch(`/todos}`, {
-    //         method: "PATCH",
-    //         headers: {"Content-Type": "application.json"},
-    //         body: JSON.stringify({formData:{contents, duedate, category, id:crypto.randomUUID}})
-    //     })
-        
-    // }
 
 </script>
 
