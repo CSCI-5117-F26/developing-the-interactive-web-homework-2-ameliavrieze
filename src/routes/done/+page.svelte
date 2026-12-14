@@ -25,6 +25,7 @@
 <div>
 <a href="/todos">To Do</a>
 </div>
+<br>
 <div>
 <LogOut/>
 </div>

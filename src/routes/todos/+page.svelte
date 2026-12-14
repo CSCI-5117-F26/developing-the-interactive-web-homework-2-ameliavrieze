@@ -42,7 +42,7 @@
 <div>
 <a href="/done">Done</a>
 </div>
-
+<br>
 <div>
 <LogOut/>
 </div>

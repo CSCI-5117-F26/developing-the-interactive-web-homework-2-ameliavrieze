@@ -46,7 +46,7 @@
 <br>
 <a href="/todos">To do (all categories)</a>
 </div>
-
+<br>
 <div>
 <LogOut/>
 </div>

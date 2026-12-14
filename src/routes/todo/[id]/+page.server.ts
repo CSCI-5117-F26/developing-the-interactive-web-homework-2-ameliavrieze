@@ -26,9 +26,11 @@ export const actions = {
     edit: async ({request, params, locals}) =>{
         const formData = await request.formData();
 	    const contents = String(formData.get('contents') ?? '').trim();
-        const result = await db.collection("todos").updateOne({
-			_id: new ObjectId(params.id),userId: locals.user!.id,},
-        {$set: { 'contents': contents },});
+        const category = String(formData.get('category') ?? '').trim();
+        const result = await db.collection("todos").findOneAndUpdate({
+			_id: new ObjectId(params.id), userId: locals.user!.id,},
+        {$set: { 'contents': contents, 'category': category }}, {returnDocument: 'after'});
+        console.log(result)
         return EJSON.serialize(result)
     },
     check: async ({ request, params, locals }) => {
