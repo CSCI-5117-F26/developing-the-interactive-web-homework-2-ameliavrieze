@@ -18,4 +18,7 @@ Please fill out all of the following sections to help us grade your submission:
 - I completed the challenge task: no
 
 ## Any Extra Notes?
+Uncompleted in challenge task: deleting categories
+Technically categories are linked on the individual tasks, but there is no list of categories
+Categories are added by simply inputting a category that hasn't been added before
 
