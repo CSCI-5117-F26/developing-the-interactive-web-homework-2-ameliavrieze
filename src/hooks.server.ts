@@ -11,6 +11,12 @@ const AUTH_PAGES = ['/'];
 
 // Runs on every request to the server
 export const handle: Handle = async ({ event, resolve }) => {
+
+	const path = event.url.pathname;
+	const isAuthApi = path.startsWith('/api/auth');
+	if (isAuthApi) {
+		return svelteKitHandler({ event, resolve, auth, building });
+	}
 	const session = await auth.api.getSession({ headers: event.request.headers });
 
 	// Make session and user available to every load function / action
@@ -19,17 +25,15 @@ export const handle: Handle = async ({ event, resolve }) => {
 		event.locals.user = session.user;
 	}
 
-	const path = event.url.pathname;
-	const isAuthApi = path.startsWith('/api/auth');
 
 	if (!building && !isAuthApi) {
 		if (!session && !PUBLIC_PATHS.includes(path)) {
-			redirect(303, `/login?redirectTo=${encodeURIComponent(path + event.url.search)}`);
+			redirect(303, '/');
 		}
 		if (session && AUTH_PAGES.includes(path)) {
-			redirect(303, '/');
+			redirect(303, '/todos');
 		}
 	}
 
-	return svelteKitHandler({ event, resolve, auth, building });
+	return resolve(event)
 };
